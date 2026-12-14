@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Stores player progression, barya coins, high scores, selected and unlocked heroes/costumes, achievements, and discovered easter eggs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Player display name." },
+        "coins": { "type": "integer", "description": "Accumulated barya coins." },
+        "highScore": { "type": "integer", "description": "Highest single-run score." },
+        "bestDistanceMeters": { "type": "integer", "description": "Furthest distance run in meters." },
+        "totalRuns": { "type": "integer", "description": "Total completed runs." },
+        "bossesDefeated": { "type": "integer", "description": "Total corrupt inspector boss chases cleared." },
+        "selectedHeroId": { "type": "string", "description": "Currently active Filipino hero ID." },
+        "selectedCostumeId": { "type": "string", "description": "Currently active costume ID." },
+        "unlockedHeroes": { "type": "array", "description": "List of unlocked hero IDs." },
+        "unlockedCostumes": { "type": "array", "description": "List of unlocked costume IDs." },
+        "unlockedAchievements": { "type": "array", "description": "List of unlocked achievement IDs." },
+        "discoveredEasterEggs": { "type": "array", "description": "List of discovered hidden easter egg IDs." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp when created (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when updated (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "coins",
+        "highScore",
+        "bestDistanceMeters",
+        "totalRuns",
+        "bossesDefeated",
+        "selectedHeroId",
+        "selectedCostumeId",
+        "unlockedHeroes",
+        "unlockedCostumes",
+        "unlockedAchievements",
+        "discoveredEasterEggs",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameRun": {
+      "title": "GameRun",
+      "description": "Immutable record of a completed runner session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "heroId": { "type": "string", "description": "Hero used during the run." },
+        "costumeId": { "type": "string", "description": "Costume worn during the run." },
+        "locationId": { "type": "string", "description": "Starting or primary Pinoy location." },
+        "score": { "type": "integer", "description": "Final run score." },
+        "distanceMeters": { "type": "integer", "description": "Distance covered in meters." },
+        "coinsCollected": { "type": "integer", "description": "Barya coins picked up during the run." },
+        "bossDefeated": { "type": "boolean", "description": "Whether the player cleared the boss chase in this run." },
+        "easterEggsFound": { "type": "integer", "description": "Count of hidden easter eggs triggered in this run." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp of the run (FieldValue.serverTimestamp())." }
+      },
+      "required": [
+        "userId",
+        "heroId",
+        "costumeId",
+        "locationId",
+        "score",
+        "distanceMeters",
+        "coinsCollected",
+        "bossDefeated",
+        "easterEggsFound",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Per-user Bayani Dash progression, hero/costume unlocks, and achievements."
+    },
+    "/users/{userId}/runs/{runId}": {
+      "schema": { "$ref": "#/entities/GameRun" },
+      "description": "Per-user run history and high score logs."
+    }
+  }
+}

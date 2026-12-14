@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Bayani Dash</string>
+    <string name="tagline">Takbo Bayani! Iwas sa Tanod sa Intramuros!</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="play_now">TAKBO NA!</string>
+    <string name="nav_home">Kanto</string>
+    <string name="nav_wardrobe">Porma</string>
+    <string name="nav_trophies">Alamat</string>
+    <string name="pause_game">Pahinga</string>
+    <string name="resume_game">Tuloy ang Takbo!</string>
+    <string name="play_again">Takbo Ulit!</string>
+    <string name="back_home">Balik sa Kanto</string>
+</resources>

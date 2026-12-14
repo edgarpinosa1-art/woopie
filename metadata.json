@@ -1,0 +1,6 @@
+{
+  "name": "Bayani Dash",
+  "description": "Pinoy endless runner adventure through Intramuros and iconic streets featuring Filipino heroes, local power-ups, Rondalla arcade beats, unlockable costumes, and boss chases.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
