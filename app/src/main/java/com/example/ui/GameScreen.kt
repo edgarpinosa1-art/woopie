@@ -639,7 +639,7 @@ fun GameScreen(
     }
 
     val currentLocation = GameCatalog.locationById(hud.currentLocationId)
-    val jumpLift = if (jumpPhase > 0f) sin((jumpPhase * PI).toDouble()).toFloat() else 0f
+    val jumpLift = if (jumpPhase > 0f) sin(jumpPhase * PI).toFloat() else 0f
 
     Box(modifier = Modifier.fillMaxSize()) {
         RunnerCanvas(

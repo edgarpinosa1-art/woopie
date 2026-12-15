@@ -24,7 +24,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DirectionsRun
+import androidx.compose.material.icons.automirrored.filled.DirectionsRun
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Shield
@@ -298,7 +298,7 @@ fun AuthScreen(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     FeatureHighlightRow(
-                        icon = Icons.Filled.DirectionsRun,
+                        icon = Icons.AutoMirrored.Filled.DirectionsRun,
                         title = "Pinoy Heroes & Costumes",
                         subtitle = "Takbo bilang Jose Rizal, Bonifacio, o Gabriela na naka-Katipunero Suit!"
                     )

@@ -34,7 +34,7 @@ class PinoyAudioEngine(context: Context) {
         try {
             tts = TextToSpeech(context.applicationContext) { status ->
                 if (status == TextToSpeech.SUCCESS) {
-                    val filResult = tts?.setLanguage(Locale("fil", "PH"))
+                    val filResult = tts?.setLanguage(Locale.forLanguageTag("fil-PH"))
                     if (filResult == TextToSpeech.LANG_MISSING_DATA ||
                         filResult == TextToSpeech.LANG_NOT_SUPPORTED
                     ) {
