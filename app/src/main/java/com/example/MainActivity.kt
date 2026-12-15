@@ -32,6 +32,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -208,6 +209,9 @@ private fun AuthenticatedBayaniApp(currentUserId: String) {
                         )
                         Button(onClick = { viewModel.retryProfileInit() }) {
                             Text("Subukan Ulit")
+                        }
+                        OutlinedButton(onClick = { signOut(credentialManager, scope) }) {
+                            Text("Sign Out")
                         }
                     }
                 }

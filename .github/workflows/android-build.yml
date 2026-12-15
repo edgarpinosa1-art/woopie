@@ -47,6 +47,7 @@ jobs:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
           FIREBASE_APPLET_CONFIG_XML: ${{ secrets.FIREBASE_APPLET_CONFIG_XML }}
         run: |
+          mkdir -p app/src/main/res/values
           if [ -n "$GOOGLE_SERVICES_JSON" ]; then
             printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
           else
@@ -116,11 +117,11 @@ jobs:
         run: >
           ./gradlew :app:assembleDebug
           --console=plain
+          --no-daemon
           --no-configuration-cache
           --max-workers=2
-          -Dorg.gradle.jvmargs="-Xmx2560m -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8"
-          -Dkotlin.daemon.jvmargs="-Xmx1024m"
-          -Pkotlin.compiler.execution.strategy=daemon
+          -Dorg.gradle.jvmargs="-Xmx3072m -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8"
+          -Pkotlin.compiler.execution.strategy=in-process
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4

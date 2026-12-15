@@ -4,6 +4,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -19,7 +21,6 @@ import com.example.data.CostumeDefinition
 import com.example.data.HeroDefinition
 import com.example.data.LocationTheme
 import com.example.data.PowerUpType
-import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.sin
 
@@ -47,16 +48,30 @@ fun RunnerCanvas(
     onSwipeDown: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var dragAccumX = 0f
-    var dragAccumY = 0f
-    var gestureFired = false
+    val currentOnSwipeLeft by rememberUpdatedState(onSwipeLeft)
+    val currentOnSwipeRight by rememberUpdatedState(onSwipeRight)
+    val currentOnSwipeUp by rememberUpdatedState(onSwipeUp)
+    val currentOnSwipeDown by rememberUpdatedState(onSwipeDown)
 
     Canvas(
         modifier = modifier
             .fillMaxSize()
             .pointerInput(Unit) {
+                var dragAccumX = 0f
+                var dragAccumY = 0f
+                var gestureFired = false
                 detectDragGestures(
                     onDragStart = {
+                        dragAccumX = 0f
+                        dragAccumY = 0f
+                        gestureFired = false
+                    },
+                    onDragEnd = {
+                        dragAccumX = 0f
+                        dragAccumY = 0f
+                        gestureFired = false
+                    },
+                    onDragCancel = {
                         dragAccumX = 0f
                         dragAccumY = 0f
                         gestureFired = false
@@ -66,13 +81,13 @@ fun RunnerCanvas(
                         if (gestureFired) return@detectDragGestures
                         dragAccumX += dragAmount.x
                         dragAccumY += dragAmount.y
-                        val threshold = 36f
+                        val threshold = 28f
                         if (abs(dragAccumX) > threshold || abs(dragAccumY) > threshold) {
                             gestureFired = true
                             if (abs(dragAccumX) > abs(dragAccumY)) {
-                                if (dragAccumX > 0f) onSwipeRight() else onSwipeLeft()
+                                if (dragAccumX > 0f) currentOnSwipeRight() else currentOnSwipeLeft()
                             } else {
-                                if (dragAccumY < 0f) onSwipeUp() else onSwipeDown()
+                                if (dragAccumY < 0f) currentOnSwipeUp() else currentOnSwipeDown()
                             }
                         }
                     }

@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -57,15 +58,19 @@ class BayaniViewModel(
     private val _statusToast = MutableStateFlow<String?>(null)
     val statusToast: StateFlow<String?> = _statusToast.asStateFlow()
 
+    private val _initError = MutableStateFlow<String?>(null)
+
     val profileState: StateFlow<UiState<PlayerProfile>> =
-        repository.observeProfile(currentUserId)
-            .map<PlayerProfile?, UiState<PlayerProfile>> { profile ->
-                if (profile != null) {
-                    UiState.Success(profile)
-                } else {
-                    UiState.Loading
-                }
+        combine(
+            repository.observeProfile(currentUserId),
+            _initError
+        ) { profile, initError ->
+            when {
+                profile != null -> UiState.Success(profile)
+                initError != null -> UiState.Error(initError)
+                else -> UiState.Loading
             }
+        }
             .catch { error ->
                 val firestoreError = generateSequence(error) { it.cause }
                     .filterIsInstance<FirebaseFirestoreException>()
@@ -100,12 +105,7 @@ class BayaniViewModel(
             )
 
     init {
-        viewModelScope.launch {
-            val result = repository.ensureProfileExists(Firebase.auth.currentUser?.displayName)
-            result.onFailure { err ->
-                _statusToast.value = err.localizedMessage ?: "Could not initialize profile"
-            }
-        }
+        retryProfileInit()
     }
 
     fun selectTab(tab: AppTab) {
@@ -197,10 +197,11 @@ class BayaniViewModel(
     }
 
     fun retryProfileInit() {
+        _initError.value = null
         viewModelScope.launch {
             repository.ensureProfileExists(Firebase.auth.currentUser?.displayName)
                 .onFailure { err ->
-                    _statusToast.value = err.localizedMessage ?: "Failed to sync profile"
+                    _initError.value = err.localizedMessage ?: "Hindi ma-sync ang Bayani profile"
                 }
         }
     }

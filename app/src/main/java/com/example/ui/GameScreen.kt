@@ -80,8 +80,10 @@ import com.example.game.RunnerHudState
 import com.example.game.RunnerObstacle
 import com.example.game.TsinelasProjectile
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -344,7 +346,7 @@ fun GameScreen(
                     bossAttackTimer -= dt
                     if (bossAttackTimer <= 0f) {
                         bossAttackTimer = 1.15f
-                        val attackLane = bossLaneFloat.toInt().coerceIn(0, 2)
+                        val attackLane = bossLaneFloat.roundToInt().coerceIn(0, 2)
                         obstacles = obstacles + RunnerObstacle(
                             id = nextEntityId++,
                             lane = attackLane,
@@ -453,7 +455,7 @@ fun GameScreen(
 
                 // Check Projectiles hitting Boss
                 if (bossActive) {
-                    val bossLane = bossLaneFloat.toInt().coerceIn(0, 2)
+                    val bossLane = bossLaneFloat.roundToInt().coerceIn(0, 2)
                     val bossHits = activeProjectiles.filter {
                         it.zProgress <= 0.42f && abs(it.lane - bossLane) <= 1
                     }
@@ -611,27 +613,37 @@ fun GameScreen(
                 )
 
                 if (gameOverNow) {
+                    val initialSummary = RunSummary(
+                        score = finalScore,
+                        distanceMeters = finalDist,
+                        coinsCollected = coinsCollected,
+                        bossDefeated = bossesDefeated > 0,
+                        locationId = nextLocationId,
+                        discoveredEggs = foundEggs,
+                        newlyUnlockedAchievements = emptyList(),
+                        finalIdiom = finalIdiom
+                    )
+                    runSummary = initialSummary
                     scope.launch {
-                        val unlockedAchs = onSaveRun(
-                            hero.id,
-                            costume.id,
-                            nextLocationId,
-                            finalScore,
-                            finalDist,
-                            coinsCollected,
-                            bossesDefeated > 0,
-                            foundEggs
-                        )
-                        runSummary = RunSummary(
-                            score = finalScore,
-                            distanceMeters = finalDist,
-                            coinsCollected = coinsCollected,
-                            bossDefeated = bossesDefeated > 0,
-                            locationId = nextLocationId,
-                            discoveredEggs = foundEggs,
-                            newlyUnlockedAchievements = unlockedAchs,
-                            finalIdiom = finalIdiom
-                        )
+                        val unlockedAchs = try {
+                            withTimeoutOrNull(8000L) {
+                                onSaveRun(
+                                    hero.id,
+                                    costume.id,
+                                    nextLocationId,
+                                    finalScore,
+                                    finalDist,
+                                    coinsCollected,
+                                    bossesDefeated > 0,
+                                    foundEggs
+                                )
+                            } ?: emptyList()
+                        } catch (_: Exception) {
+                            emptyList()
+                        }
+                        if (unlockedAchs.isNotEmpty() && runSummary == initialSummary) {
+                            runSummary = initialSummary.copy(newlyUnlockedAchievements = unlockedAchs)
+                        }
                     }
                 }
             }
